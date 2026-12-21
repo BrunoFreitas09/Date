@@ -248,11 +248,11 @@ canvas.confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events
 .flight{width:min(300px,100%); margin:-4px auto -8px}
 .flight svg{display:block; width:100%; height:auto; overflow:visible}
 .trail{fill:none; stroke:var(--honey-deep); stroke-width:3; stroke-linecap:round; stroke-dasharray:.1 9}
-.draw{stroke-dasharray:1; stroke-dashoffset:1; animation:draw 2.4s cubic-bezier(.45,0,.25,1) forwards}
+.draw{stroke-dasharray:1; stroke-dashoffset:1; animation:draw 2.4s cubic-bezier(.45,0,.25,1) 2.2s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .endheart{
   opacity:0; transform-box:fill-box; transform-origin:center;
-  animation:heart .5s cubic-bezier(.2,1.6,.4,1) 2.3s forwards, pulse 1.3s ease-in-out 2.8s infinite;
+  animation:heart .5s cubic-bezier(.2,1.6,.4,1) 4.5s forwards, pulse 1.3s ease-in-out 5s infinite;
 }
 @keyframes heart{from{opacity:0; transform:scale(0)} to{opacity:1; transform:scale(1)}}
 @keyframes pulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.18)}}
@@ -278,8 +278,22 @@ canvas.confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events
   border:3px solid var(--ink); border-radius:14px; background:var(--bg2);
   box-shadow:7px 7px 0 var(--edge);
   perspective:800px;
-  animation:knock 2.6s ease-in-out 1s infinite;
+  /* desce pendurado na teia (translate) e depois balança no fio (transform) —
+     propriedades separadas pra uma animação não apagar a outra */
+  transform-origin:50% 0;
+  animation:lower 1.3s cubic-bezier(.3,.8,.4,1) .7s both, knock 2.6s ease-in-out 2.6s infinite;
 }
+@keyframes lower{
+  0%{translate:0 -110vh} 70%{translate:0 14px} 85%{translate:0 -6px} 100%{translate:0 0}
+}
+/* o fio de teia: vai do topo da tela até o envelope e recolhe depois que ele pousa */
+.env::before{
+  content:""; position:absolute; left:50%; bottom:100%; width:2px; height:100vh; margin-left:-1px;
+  background:var(--ink); opacity:.45;
+  transform-origin:50% 0;
+  animation:snap .5s ease-in 2.3s forwards;
+}
+@keyframes snap{to{transform:scaleY(0)}}
 .env:focus-visible{outline:3px solid var(--ring); outline-offset:4px}
 @keyframes knock{
   0%,70%,100%{transform:none} 76%{transform:rotate(-4deg)} 82%{transform:rotate(4deg)}
@@ -313,7 +327,7 @@ canvas.confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events
 }
 .env-flap > span{
   position:absolute; inset:0 4px 5px; border-radius:9px 9px 0 0;
-  background:linear-gradient(180deg,var(--honey),var(--honey-deep));
+  background:linear-gradient(180deg,#E3263A,#A80F22);
   clip-path:polygon(0 0,100% 0,50% 100%);
 }
 .env.open .env-flap{transform:rotateX(180deg); z-index:1}
@@ -325,15 +339,38 @@ canvas.confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events
 }
 .env.open .env-seal{transform:scale(0) rotate(90deg); opacity:0}
 
-/* ───── cortina de mel entre as telas ───── */
+/* ───── tela do envelope: teias nos cantos e botão vermelho ───── */
+.webs{position:fixed; inset:0; pointer-events:none; z-index:1; opacity:0; transition:opacity .6s}
+[data-screen="letter"] .webs{opacity:1}
+.web-corner{
+  position:absolute; width:min(42vmin,320px); height:auto;
+  fill:none; stroke:var(--ink); stroke-opacity:.28; stroke-width:1; stroke-linecap:round;
+}
+.web-corner.tl{left:0; top:0}
+.web-corner.br{right:0; bottom:0; transform:rotate(180deg)}
+.btn-spidey{background:linear-gradient(180deg,#E3263A 0%,#A80F22 100%); color:#FFFFFF}
+
+/* ───── cortina de teia entre a abertura e o envelope ───── */
 .wipe{
   position:fixed; left:0; right:0; top:0; height:100vh; height:100dvh; z-index:60;
-  display:grid; place-items:center;
-  background:linear-gradient(180deg,var(--honey) 0%,var(--honey-deep) 100%);
+  display:grid; place-items:center; overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 40%, #E3263A 0%, #A80F22 70%, #7A0716 100%);
+  box-shadow:0 10px 0 #1C3FAA;
   transform:translate3d(0,-120%,0); will-change:transform;
 }
-.wipe .drip{top:calc(100% - 4px); background:var(--honey-deep)}
-.wipe-bee{font-size:4.2rem; animation:bob 1.1s ease-in-out infinite}
+.web{position:absolute; inset:0; width:100%; height:100%}
+.web{fill:none; stroke:#1A0006; stroke-opacity:.6; stroke-width:.7; stroke-linecap:round}
+/* a aranha pendurada no fio que vem do topo, balançando */
+.spider{
+  position:relative; font-size:4.2rem; line-height:1;
+  transform-origin:50% -50vh;
+  animation:swing 1.6s ease-in-out infinite;
+}
+.spider::before{
+  content:""; position:absolute; left:50%; bottom:70%; width:2px; height:100vh; margin-left:-1px;
+  background:#F4F4F4;
+}
+@keyframes swing{0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)}}
 
 /* círculo de mel que nasce do botão "Sim" */
 .iris, .combfx, .jarfx{position:fixed; left:0; right:0; top:0; height:100vh; height:100dvh; z-index:60}
@@ -380,5 +417,6 @@ canvas.confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events
   .draw{stroke-dashoffset:0}
   .flyer{display:none}
   .env-flap, .env-letter, .env-seal{transition:none}
+  .env::before{display:none}
   #no.loose{transition:none}
 }

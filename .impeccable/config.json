@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "style.css"
+        ],
+        "createdAt": "2026-12-21T16:39:11.103Z",
+        "reason": "Claude triage: L226 is .drips::before, the full-width honey ceiling strip at the top of the viewport, not a side bar on a box"
+      }
+    ]
+  }
+}
