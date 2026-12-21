@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Um convite para Melissa 🍯</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <svg class="comb" aria-hidden="true">
+    <defs>
+      <pattern id="hexpat" width="34.64" height="60" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M0 -20 L17.32 -10 L17.32 10 L0 20 L-17.32 10 L-17.32 -10 Z"></path>
+          <path d="M34.64 -20 L51.96 -10 L51.96 10 L34.64 20 L17.32 10 L17.32 -10 Z"></path>
+          <path d="M0 40 L17.32 50 L17.32 70 L0 80 L-17.32 70 L-17.32 50 Z"></path>
+          <path d="M34.64 40 L51.96 50 L51.96 70 L34.64 80 L17.32 70 L17.32 50 Z"></path>
+          <path d="M17.32 10 L34.64 20 L34.64 40 L17.32 50 L0 40 L0 20 Z"></path>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#hexpat)"></rect>
+  </svg>
+
+  <div class="ambient" aria-hidden="true">
+    <i style="left:7%;  top:16%; font-size:2.1rem; animation-delay:-.4s">🐝</i>
+    <i style="left:88%; top:22%; font-size:1.7rem; animation-delay:-3.1s">🍯</i>
+    <i style="left:16%; top:76%; font-size:1.6rem; animation-delay:-5.4s">💛</i>
+    <i style="left:81%; top:70%; font-size:2rem;   animation-delay:-1.2s">🐝</i>
+  </div>
+
+  <div class="drips" id="drips" aria-hidden="true"></div>
+
+  <main class="stage">
+
+    <section class="screen on" id="s-intro">
+      <p class="eyebrow">Ei Mel 🐝</p>
+      <div class="flight" aria-hidden="true">
+        <svg viewBox="0 0 300 120">
+          <defs>
+            <mask id="reveal" maskUnits="userSpaceOnUse" x="-20" y="-20" width="340" height="160">
+              <path class="draw" pathLength="1" fill="none" stroke="#fff" stroke-width="12"
+                d="M10 100 C 50 30, 95 10, 120 55 C 135 85, 100 105, 88 78 C 74 48, 150 28, 190 62 C 220 88, 255 72, 288 38"></path>
+            </mask>
+          </defs>
+          <path id="flightpath" class="trail" mask="url(#reveal)"
+            d="M10 100 C 50 30, 95 10, 120 55 C 135 85, 100 105, 88 78 C 74 48, 150 28, 190 62 C 220 88, 255 72, 288 38"></path>
+          <text class="endheart" x="266" y="8" font-size="22" text-anchor="middle" dominant-baseline="central">💛</text>
+          <g class="flyer">
+            <animateMotion dur="2.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".45 0 .25 1"><mpath href="#flightpath"></mpath></animateMotion>
+            <text font-size="28" text-anchor="middle" dominant-baseline="central">🐝</text>
+          </g>
+        </svg>
+      </div>
+      <h1 class="letters" id="hello">Melissa,</h1>
+      <h2 class="after">gostaria de te fazer um <span class="mark">convite!</span></h2>
+      <button class="btn btn-yes later" id="open-invite" type="button">Abrir convite 💌</button>
+    </section>
+
+    <section class="screen" id="s-letter">
+      <p class="eyebrow">chegou correspondência 💌</p>
+      <h2>Tem um envelope com o seu nome</h2>
+      <div class="env-wrap">
+        <button class="env" id="env" type="button" aria-label="Abrir o envelope">
+          <span class="env-letter"><b>Pra: Mel 🍯</b><small>contém 1 pergunta muito, muito, muito importante!</small></span>
+          <span class="env-edge"></span>
+          <span class="env-pocket"></span>
+          <span class="env-flap"><span></span></span>
+          <span class="env-seal" aria-hidden="true">🍯</span>
+        </button>
+      </div>
+      <p class="lede" id="env-hint">toca no envelope pra abrir 👆</p>
+      <button class="btn btn-yes" id="read" type="button" style="--at:0s" hidden>Ler a pergunta 🐝</button>
+    </section>
+
+    <section class="screen" id="s-ask">
+      <p class="eyebrow">ei, mel 🍯</p>
+      <div class="jar" aria-hidden="true">🐝</div>
+      <h1>Você aceitaria sair comigo?</h1>
+      <p class="lede">Só tem dois botões. Um deles funciona.</p>
+      <div class="duo">
+        <button class="btn btn-yes" id="yes" type="button">Sim</button>
+        <button class="btn" id="no" type="button">Não</button>
+      </div>
+      <p class="nudge" id="nudge"></p>
+    </section>
+
+    <section class="screen" id="s-when">
+      <p class="eyebrow">resposta registrada ✅</p>
+      <div class="jar" aria-hidden="true">🍯</div>
+      <h2>Eu sabia, Melissa.</h2>
+      <p class="lede">Agora a parte séria: quando a Mel tá livre?</p>
+
+      <div class="card">
+        <fieldset class="field">
+          <legend>Que dia</legend>
+          <div class="chips" id="days"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Que período</legend>
+          <div class="chips" id="periods"></div>
+        </fieldset>
+
+        <div class="note">
+          <label for="note">Recado (opcional)</label>
+          <input id="note" type="text" maxlength="140" placeholder="ex: depois das 19h fica melhor" autocomplete="off">
+        </div>
+
+        <button class="btn btn-yes" id="confirm" type="button" disabled>Confirmar</button>
+        <p class="nudge" id="hint">escolhe pelo menos um dia e um período 🐝</p>
+      </div>
+    </section>
+
+    <section class="screen" id="s-done">
+      <p class="eyebrow">combinado</p>
+      <div class="jar" aria-hidden="true">💛</div>
+      <h2>Obrigado, 🍯.</h2>
+      <p class="lede">Melhor resposta que eu recebi essa semana. E olha que eu só perguntei pra uma pessoa.</p>
+
+      <dl class="recap" id="recap"></dl>
+
+      <a class="btn btn-send" id="send" href="#" target="_blank" rel="noopener">Mandar a resposta no WhatsApp</a>
+      <p class="sign">Agora é só aparecer. Combinado é combinado <span class="heart">♥</span></p>
+    </section>
+
+  </main>
+
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+  <div class="wipe" id="wipe" aria-hidden="true" hidden><span class="wipe-bee">🐝</span></div>
+  <div class="iris" id="iris" aria-hidden="true" hidden><span>💛</span></div>
+  <div class="combfx" id="combfx" aria-hidden="true" hidden></div>
+  <div class="jarfx" id="jarfx" aria-hidden="true" hidden><span>🍯</span></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var WHATS = "5514991370670";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var yes = $("yes"), no = $("no"), nudge = $("nudge");
+  var duo = document.querySelector(".duo");
+  var current = "intro";
+
+  /* ───── 1. o botão que foge ─────
+     posição mantida em JS e aplicada via transform; o DOM só é medido
+     quando o tamanho muda de verdade, nunca a cada movimento do mouse. */
+
+  /* índice 0 fica vazio: a primeira fuga já mostra lines[1] */
+  var lines = [
+    "",
+    "Poxa fadinha",
+    "o Homem-aranha não ia gostar dessas suas recusas consecutivas",
+    "PELO MIRANHA",
+    "Já está claro que esse botão não é uma opção né? :/",
+    "Prefere ficar no Valorant mesmo?",
+    "Prata não devia nem ter o direito de escolha......",
+    "Ainda não?",
+    "adjkljdaklsjdklasjdklsajdklas",
+    "Se continuar assim eu vou soltar uns spoillers de doomsday...",
+    "eu te dou umas dicas para sair do prata 🤣",
+    "Eu te ensino a inversão de costas",
+    "Acho que agora é um bom momento para apertar o sim"
+  ];
+
+  var dodges = 0, loose = false;
+  var box = {x:0, y:0, w:0, h:0};
+  var sAsk = $("s-ask");
+
+  /* leitura de layout — chamada na carga, no resize e a cada fuga */
+  function sync(){
+    var r = no.getBoundingClientRect();
+    box.w = r.width; box.h = r.height;
+    if(!loose){ box.x = r.left; box.y = r.top; }
+  }
+
+  /* tudo que o "Não" não pode cobrir: os textos da tela e o "Sim".
+     o "Sim" é medido pelo tamanho final (--grow), não pelo meio da transição. */
+  function obstacles(){
+    var list = Array.prototype.filter.call(sAsk.children, function(el){
+      return el !== duo;
+    }).map(function(el){ return el.getBoundingClientRect(); });
+    var y = yes.getBoundingClientRect();
+    var g = parseFloat(duo.style.getPropertyValue("--grow")) || 1;
+    var cx = y.left + y.width / 2, cy = y.top + y.height / 2;
+    var hw = yes.offsetWidth * g * 1.05 / 2, hh = yes.offsetHeight * g * 1.05 / 2;
+    list.push({left:cx - hw, right:cx + hw, top:cy - hh, bottom:cy + hh});
+    return list;
+  }
+
+  function place(){
+    no.style.setProperty("--x", box.x + "px");
+    no.style.setProperty("--y", box.y + "px");
+  }
+
+  function detach(){
+    if(loose) return;
+    sync();
+    /* sai da seção: ela usa transform na animação de entrada, e isso faria
+       o position:fixed contar a partir dela em vez da janela */
+    document.querySelector(".page").appendChild(no);
+    no.classList.add("loose");
+    loose = true;
+    place();
+  }
+
+  /* área coberta entre o botão (com folga) e os obstáculos */
+  function hits(x, y, list, pad){
+    var sum = 0;
+    for(var i = 0; i < list.length; i++){
+      var r = list[i];
+      var ow = Math.min(x + box.w + pad, r.right) - Math.max(x - pad, r.left);
+      var oh = Math.min(y + box.h + pad, r.bottom) - Math.max(y - pad, r.top);
+      if(ow > 0 && oh > 0) sum += ow * oh;
+    }
+    return sum;
+  }
+
+  /* parte da tela que está visível de verdade (visualViewport desconta
+     a barra do navegador no celular e o zoom). clientWidth tira a rolagem. */
+  function view(){
+    var m = 12, v = window.visualViewport;
+    var left = v ? v.offsetLeft : 0, top = v ? v.offsetTop : 0;
+    var w = Math.min(document.documentElement.clientWidth, v ? v.width : Infinity);
+    var h = Math.min(document.documentElement.clientHeight, v ? v.height : Infinity);
+    return { left:left + m, top:top + m, w:w - m * 2, h:h - m * 2 };
+  }
+
+  /* área preferida: uma caixa central dentro da parte visível — num monitor
+     largo ele ia parar no canto oposto, fora de onde ela está olhando. */
+  function arena(v){
+    var w = Math.min(v.w, 820), h = Math.min(v.h, 540);
+    return { left:v.left + (v.w - w) / 2, top:v.top + (v.h - h) / 2, w:w, h:h };
+  }
+
+  /* trava o botão inteiro dentro da parte visível */
+  function clamp(v){
+    box.x = Math.min(Math.max(v.left, box.x), Math.max(v.left, v.left + v.w - box.w));
+    box.y = Math.min(Math.max(v.top,  box.y), Math.max(v.top,  v.top  + v.h - box.h));
+  }
+
+  /* sorteia lugares: primeiro na caixa central, depois na tela visível toda.
+     vence quem cobre menos texto; empatando, quem fica mais longe do ponteiro. */
+  function relocate(px, py){
+    var v = view(), a = arena(v), list = obstacles();
+    var need = Math.min(210, Math.min(a.w, a.h) * 0.42);
+    var best = null;
+    for(var t = 0; t < 140; t++){
+      var area = t < 70 ? a : v;
+      var cx = area.left + Math.random() * Math.max(0, area.w - box.w);
+      var cy = area.top  + Math.random() * Math.max(0, area.h - box.h);
+      var cover = hits(cx, cy, list, 14);
+      var d = Math.hypot(cx + box.w / 2 - px, cy + box.h / 2 - py);
+      var far = d > need ? 1 : 0;
+      if(!best || cover < best.cover || (cover === best.cover && (far > best.far || (far === best.far && d > best.d)))){
+        best = {x:cx, y:cy, cover:cover, far:far, d:d};
+        if(cover === 0 && far) break;
+      }
+    }
+    box.x = best.x; box.y = best.y;
+    clamp(v);
+    place();
+  }
+
+  function flee(px, py){
+    detach();
+    dodges++;
+
+    var fala = lines[Math.min(dodges, lines.length - 1)];
+    if(fala !== nudge.textContent){
+      nudge.textContent = fala;
+      nudge.classList.remove("beat");
+      void nudge.offsetWidth;          /* reinicia a animação */
+      nudge.classList.add("beat");
+    }
+
+    duo.style.setProperty("--grow",  Math.min(1 + dodges * 0.06, 1.5));
+    no.style.setProperty("--shrink", Math.max(1 - dodges * 0.035, 0.7));
+    sync();
+    relocate(px, py);
+  }
+
+  /* mouse: no máximo uma checagem por frame, sem tocar no DOM */
+  var mx = -999, my = -999, queued = false;
+
+  function check(){
+    queued = false;
+    if(current !== "ask") return;
+    var d = Math.hypot(mx - (box.x + box.w / 2), my - (box.y + box.h / 2));
+    if(d < 115) flee(mx, my);
+  }
+
+  window.addEventListener("pointermove", function(e){
+    if(current !== "ask" || e.pointerType === "touch") return;
+    mx = e.clientX; my = e.clientY;
+    if(!queued){ queued = true; requestAnimationFrame(check); }
+  }, {passive:true});
+
+  /* celular: foge no toque, antes do clique virar clique */
+  no.addEventListener("pointerdown", function(e){
+    e.preventDefault();
+    flee(e.clientX, e.clientY);
+  });
+  no.addEventListener("click", function(e){
+    e.preventDefault();
+    flee(window.innerWidth / 2, window.innerHeight / 2);
+  });
+
+  /* tela mudou (giro, barra do navegador, rolagem): se o botão saiu da
+     parte visível ou ficou por cima de texto, muda ele de lugar */
+  function refit(){
+    sync();
+    if(!loose || current !== "ask") return;
+    var v = view(), x = box.x, y = box.y;
+    clamp(v);
+    if(x !== box.x || y !== box.y || hits(box.x, box.y, obstacles(), 4) > 0){
+      relocate(box.x + box.w / 2, box.y + box.h / 2);
+    }
+  }
+  window.addEventListener("resize", refit);
+  window.addEventListener("scroll", refit, {passive:true});
+  if(window.visualViewport){
+    window.visualViewport.addEventListener("resize", refit);
+    window.visualViewport.addEventListener("scroll", refit);
+  }
+
+  sync();
+
+  /* ───── 2. disponibilidade ───── */
+
+  var DAYS = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+  var PERIODS = ["Manhã","Tarde","Noite"];
+
+  function buildChips(host, items){
+    items.forEach(function(label){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = label;
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function(){
+        b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        validate();
+      });
+      host.appendChild(b);
+    });
+  }
+  buildChips($("days"), DAYS);
+  buildChips($("periods"), PERIODS);
+
+  function picked(host){
+    return Array.prototype.filter.call(host.children, function(c){
+      return c.getAttribute("aria-pressed") === "true";
+    }).map(function(c){ return c.textContent; });
+  }
+
+  var confirmBtn = $("confirm"), hint = $("hint");
+
+  function validate(){
+    var ok = picked($("days")).length > 0 && picked($("periods")).length > 0;
+    confirmBtn.disabled = !ok;
+    hint.textContent = ok ? "pronto 🍯" : "escolhe pelo menos um dia e um período 🐝";
+  }
+
+  /* ───── navegação ───── */
+
+  function show(id, name){
+    Array.prototype.forEach.call(document.querySelectorAll(".screen"), function(s){
+      s.classList.remove("on");
+    });
+    $(id).classList.add("on");
+    current = name;
+    no.hidden = name !== "ask";
+    window.scrollTo(0, 0);
+    if(name !== "intro") $("drips").classList.add("gone");
+    /* a tela da pergunta estava escondida: mede os botões de novo, e de
+       novo quando a animação de entrada termina */
+    if(name === "ask"){ sync(); setTimeout(sync, 500); }
+  }
+
+  /* ───── abertura ───── */
+
+  function addDrips(host, n, animated){
+    for(var i = 0; i < n; i++){
+      var d = document.createElement("i");
+      d.className = "drip" + (animated && i % 3 === 1 ? " falls" : "");
+      var w = 14 + Math.random() * 16;
+      d.style.left = "calc(" + ((i + .5) / n * 100 + (Math.random() - .5) * 6) + "% - " + (w / 2) + "px)";
+      d.style.setProperty("--w", w + "px");
+      d.style.setProperty("--h", (22 + Math.random() * 58) + "px");
+      d.style.setProperty("--d", (Math.random() * .6) + "s");
+      d.style.setProperty("--fd", (2 + Math.random() * 2.5) + "s");
+      host.appendChild(d);
+    }
+  }
+  addDrips($("drips"), Math.max(6, Math.round(window.innerWidth / 90)), true);
+  addDrips($("wipe"), 10, false);
+
+  var hello = $("hello"), helloTxt = hello.textContent;
+  hello.setAttribute("aria-label", helloTxt);
+  hello.textContent = "";
+  helloTxt.split("").forEach(function(ch, i){
+    var s = document.createElement("span");
+    s.textContent = ch;
+    s.setAttribute("aria-hidden", "true");
+    s.style.setProperty("--i", i);
+    hello.appendChild(s);
+  });
+
+  /* ───── transições: cada uma cobre a tela, troca a tela por baixo e revela ───── */
+  var going = false, live = [];
+  var EASE = "cubic-bezier(.65,0,.35,1)";
+
+  function run(el, frames, opt){
+    var a = el.animate(frames, Object.assign({fill:"forwards"}, opt));
+    live.push(a);
+    return a.finished;
+  }
+  function mid(el){
+    var r = el.getBoundingClientRect();
+    return {x:r.left + r.width / 2, y:r.top + r.height / 2};
+  }
+  function center(){ return {x:window.innerWidth / 2, y:window.innerHeight / 2}; }
+
+  /* favo montado na hora, do tamanho da tela de agora */
+  var cells = [];
+  function buildComb(el){
+    el.textContent = ""; cells = [];
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = Math.max(64, Math.min(110, vw / 6)), h = w * 1.1547;
+    var rows = Math.ceil(vh / (h * .75)) + 2, cols = Math.ceil(vw / w) + 2;
+    for(var r = 0; r < rows; r++){
+      for(var c = 0; c < cols; c++){
+        var x = (c - .5 + (r % 2 ? .5 : 0)) * w, y = (r - .5) * h * .75;
+        var d = document.createElement("i");
+        d.style.cssText = "left:" + x + "px;top:" + y + "px;width:" + w + "px;height:" + h + "px";
+        el.appendChild(d);
+        cells.push({el:d, x:x + w / 2, y:y + h / 2});
+      }
+    }
+    var bee = document.createElement("span");
+    bee.className = "fx-bee"; bee.textContent = "🐝";
+    el.appendChild(bee);
+  }
+  function combWave(from, frames, dur, spread, easing){
+    var far = 1;
+    cells.forEach(function(c){ c.d = Math.hypot(c.x - from.x, c.y - from.y); if(c.d > far) far = c.d; });
+    return Promise.all(cells.map(function(c){
+      return run(c.el, frames, {duration:dur, delay:c.d / far * spread, easing:easing});
+    }));
+  }
+
+  var FX = {
+    /* cortina de mel descendo */
+    curtain: {
+      el: $("wipe"),
+      cover: function(el){
+        return run(el, [{transform:"translate3d(0,calc(-100% - 110px),0)"}, {transform:"translate3d(0,0,0)"}], {duration:650, easing:EASE});
+      },
+      reveal: function(el){
+        return run(el, [{transform:"translate3d(0,0,0)"}, {transform:"translate3d(0,calc(100% + 20px),0)"}], {duration:700, easing:EASE});
+      }
+    },
+    /* círculo que cresce a partir do botão e encolhe no coração */
+    iris: {
+      el: $("iris"),
+      cover: function(el, from){
+        var at = " at " + from.x + "px " + from.y + "px)";
+        return run(el, [{clipPath:"circle(0px" + at}, {clipPath:"circle(150vmax" + at}], {duration:700, easing:"cubic-bezier(.5,0,.2,1)"});
+      },
+      reveal: function(el){
+        var c = center(), at = " at " + c.x + "px " + c.y + "px)";
+        return run(el, [{clipPath:"circle(150vmax" + at}, {clipPath:"circle(0px" + at}], {duration:650, easing:"cubic-bezier(.7,0,.5,1)"});
+      }
+    },
+    /* favo brotando hexágono por hexágono */
+    comb: {
+      el: $("combfx"),
+      cover: function(el, from){
+        buildComb(el);
+        return combWave(from, [{transform:"scale(0) rotate(-40deg)"}, {transform:"scale(1.06) rotate(0deg)"}], 380, 450, "cubic-bezier(.3,1.4,.5,1)");
+      },
+      reveal: function(el){
+        run(el.querySelector(".fx-bee"), [{opacity:1}, {opacity:0}], {duration:250});
+        return combWave(center(), [{transform:"scale(1.06)"}, {transform:"scale(0)"}], 320, 420, "cubic-bezier(.6,0,.8,.4)");
+      }
+    },
+    /* pote enchendo de mel e escorrendo */
+    jar: {
+      el: $("jarfx"),
+      cover: function(el){
+        return run(el, [{transform:"translate3d(0,calc(100% + 40px),0)"}, {transform:"translate3d(0,0,0)"}], {duration:950, easing:"cubic-bezier(.35,.6,.35,1)"});
+      },
+      reveal: function(el){
+        return run(el, [{transform:"translate3d(0,0,0)"}, {transform:"translate3d(0,calc(100% + 40px),0)"}], {duration:750, easing:"cubic-bezier(.55,0,.7,.4)"});
+      }
+    }
+  };
+
+  function go(id, name, kind, from, after){
+    if(going) return;
+    var fx = FX[kind];
+    if(reduced || !fx.el.animate){ show(id, name); if(after) after(); return; }
+    going = true;
+    fx.el.hidden = false;
+    function finish(){
+      if(current !== name) show(id, name);
+      fx.el.hidden = true;
+      live.forEach(function(a){ a.cancel(); }); live = [];
+      going = false;
+      if(after) after();
+    }
+    fx.cover(fx.el, from || center()).then(function(){
+      show(id, name);
+      return new Promise(function(r){ setTimeout(r, 220); });
+    }).then(function(){
+      return fx.reveal(fx.el);
+    }).then(finish, finish);
+  }
+
+  $("open-invite").addEventListener("click", function(){ go("s-letter", "letter", "curtain"); });
+
+  var env = $("env");
+  env.addEventListener("click", function(){
+    if(env.classList.contains("open")) return;
+    env.classList.add("open");
+    env.setAttribute("aria-label", "Envelope aberto");
+    $("env-hint").textContent = "tem uma pergunta aí dentro… 👀";
+    setTimeout(function(){ burst(16); }, reduced ? 0 : 500);
+    setTimeout(function(){
+      var r = $("read");
+      r.hidden = false;
+      r.classList.add("later");
+    }, reduced ? 0 : 1300);
+  });
+
+  $("read").addEventListener("click", function(){ go("s-ask", "ask", "comb", mid(this)); });
+
+  yes.addEventListener("click", function(){
+    go("s-when", "when", "iris", mid(yes), function(){ burst(18); });
+  });
+
+  function listar(a){
+    if(a.length === 1) return a[0];
+    return a.slice(0, -1).join(", ") + " ou " + a[a.length - 1];
+  }
+
+  confirmBtn.addEventListener("click", function(){
+    var d = picked($("days")), p = picked($("periods"));
+    var nota = $("note").value.trim();
+
+    var recap = $("recap");
+    recap.textContent = "";
+    var pairs = [["Dia", listar(d)], ["Período", listar(p)]];
+    if(nota) pairs.push(["Recado", nota]);
+    pairs.forEach(function(pair){
+      var row = document.createElement("div");
+      row.className = "row";
+      var dt = document.createElement("dt"); dt.textContent = pair[0];
+      var dd = document.createElement("dd"); dd.textContent = pair[1];
+      row.appendChild(dt); row.appendChild(dd);
+      recap.appendChild(row);
+    });
+
+    var msg = "Minha resposta é SIM 💛\n\n"
+            + "Dia: " + listar(d) + "\n"
+            + "Período: " + listar(p)
+            + (nota ? "\n\nRecado: " + nota : "")
+            + "\n\n— Mel 🍯";
+
+    $("send").href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg);
+
+    go("s-done", "done", "jar", null, function(){ burst(44); });
+  });
+
+  /* ───── confete ─────
+     cada emoji é rasterizado UMA vez num canvas pequeno; o loop só faz
+     drawImage, em vez de fillText de fonte colorida a cada frame. */
+
+  var cv = $("confetti"), ctx = cv.getContext("2d"), bits = [], raf = null;
+  var GLYPHS = ["🍯","🐝","💛","✨","🌻"];
+  var sprites = null;
+
+  function makeSprites(){
+    sprites = GLYPHS.map(function(g){
+      var s = document.createElement("canvas");
+      s.width = s.height = 64;
+      var c = s.getContext("2d");
+      c.font = "48px serif";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillText(g, 32, 34);
+      return s;
+    });
+  }
+
+  var dpr = 1;
+  function size(){
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    cv.width  = Math.round(window.innerWidth  * dpr);
+    cv.height = Math.round(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size();
+  window.addEventListener("resize", size);
+
+  function burst(n){
+    if(reduced) return;
+    if(!sprites) makeSprites();
+    for(var i = 0; i < n; i++){
+      bits.push({
+        x: window.innerWidth / 2 + (Math.random() - .5) * 180,
+        y: window.innerHeight * 0.45,
+        vx: (Math.random() - .5) * 9,
+        vy: -6 - Math.random() * 9,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - .5) * .22,
+        size: 18 + Math.random() * 20,
+        life: 1,
+        s: sprites[(Math.random() * sprites.length) | 0]
+      });
+    }
+    if(!raf) raf = requestAnimationFrame(tick);
+  }
+
+  function tick(){
+    var W = window.innerWidth, H = window.innerHeight;
+    ctx.clearRect(0, 0, W, H);
+    for(var i = bits.length - 1; i >= 0; i--){
+      var b = bits[i];
+      b.vy += 0.3; b.vx *= 0.993;
+      b.x += b.vx; b.y += b.vy; b.rot += b.vr;
+      b.life -= 0.0075;
+      if(b.life <= 0 || b.y > H + 80){ bits.splice(i, 1); continue; }
+      var half = b.size / 2;
+      ctx.setTransform(dpr, 0, 0, dpr, b.x * dpr, b.y * dpr);
+      ctx.rotate(b.rot);
+      ctx.globalAlpha = b.life > 1 ? 1 : (b.life < 0 ? 0 : b.life);
+      ctx.drawImage(b.s, -half, -half, b.size, b.size);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1;
+    if(bits.length){ raf = requestAnimationFrame(tick); }
+    else { raf = null; ctx.clearRect(0, 0, W, H); }
+  }
+})();
+</script>
+
+</body>
+</html>
