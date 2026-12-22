@@ -107,6 +107,11 @@
 
       <div class="card">
         <fieldset class="field">
+          <legend>Que semana</legend>
+          <div class="chips" id="weeks"></div>
+        </fieldset>
+
+        <fieldset class="field">
           <legend>Que dia</legend>
           <div class="chips" id="days"></div>
         </fieldset>
@@ -122,7 +127,7 @@
         </div>
 
         <button class="btn btn-yes" id="confirm" type="button" disabled>Confirmar</button>
-        <p class="nudge" id="hint">escolhe pelo menos um dia e um período 🐝</p>
+        <p class="nudge" id="hint">escolhe a semana, pelo menos um dia e um período 🐝</p>
       </div>
     </section>
 
@@ -349,6 +354,7 @@
 
   /* ───── 2. disponibilidade ───── */
 
+  var WEEKS = ["Essa semana","Semana que vem"];
   var DAYS = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
   var PERIODS = ["Manhã","Tarde","Noite"];
 
@@ -366,6 +372,7 @@
       host.appendChild(b);
     });
   }
+  buildChips($("weeks"), WEEKS);
   buildChips($("days"), DAYS);
   buildChips($("periods"), PERIODS);
 
@@ -378,9 +385,9 @@
   var confirmBtn = $("confirm"), hint = $("hint");
 
   function validate(){
-    var ok = picked($("days")).length > 0 && picked($("periods")).length > 0;
+    var ok = picked($("weeks")).length > 0 && picked($("days")).length > 0 && picked($("periods")).length > 0;
     confirmBtn.disabled = !ok;
-    hint.textContent = ok ? "pronto 🍯" : "escolhe pelo menos um dia e um período 🐝";
+    hint.textContent = ok ? "pronto 🍯" : "escolhe a semana, pelo menos um dia e um período 🐝";
   }
 
   /* ───── navegação ───── */
@@ -567,12 +574,12 @@
   }
 
   confirmBtn.addEventListener("click", function(){
-    var d = picked($("days")), p = picked($("periods"));
+    var w = picked($("weeks")), d = picked($("days")), p = picked($("periods"));
     var nota = $("note").value.trim();
 
     var recap = $("recap");
     recap.textContent = "";
-    var pairs = [["Dia", listar(d)], ["Período", listar(p)]];
+    var pairs = [["Semana", listar(w)], ["Dia", listar(d)], ["Período", listar(p)]];
     if(nota) pairs.push(["Recado", nota]);
     pairs.forEach(function(pair){
       var row = document.createElement("div");
@@ -584,6 +591,7 @@
     });
 
     var msg = "Minha resposta é SIM 💛\n\n"
+            + "Semana: " + listar(w) + "\n"
             + "Dia: " + listar(d) + "\n"
             + "Período: " + listar(p)
             + (nota ? "\n\nRecado: " + nota : "")
