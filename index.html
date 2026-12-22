@@ -103,7 +103,7 @@
       <p class="eyebrow">resposta registrada ✅</p>
       <div class="jar" aria-hidden="true">🍯</div>
       <h2>OBRIGADO MEL!</h2>
-      <p class="lede">Agora a parte séria: quando a Mel tá livre?</p>
+      <p class="lede">Agora a parte séria: quando você está livre?</p>
 
       <div class="card">
         <fieldset class="field">
@@ -387,7 +387,7 @@
   function validate(){
     var ok = picked($("weeks")).length > 0 && picked($("days")).length > 0 && picked($("periods")).length > 0;
     confirmBtn.disabled = !ok;
-    hint.textContent = ok ? "pronto 🍯" : "escolhe a semana, pelo menos um dia e um período 🐝";
+    hint.textContent = ok ? "pronto 🍯" : "escolha a semana, pelo menos um dia e um período ";
   }
 
   /* ───── navegação ───── */
@@ -597,7 +597,8 @@
             + (nota ? "\n\nRecado: " + nota : "")
             + "\n\n— Mel 🍯";
 
-    $("send").href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg);
+    // wa.me redireciona e corrompe emojis (vira �) em alguns aparelhos; o endpoint direto não
+    $("send").href = "https://api.whatsapp.com/send?phone=" + WHATS + "&text=" + encodeURIComponent(msg);
 
     go("s-done", "done", "jar", null, function(){ burst(44); });
   });
