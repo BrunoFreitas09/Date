@@ -153,6 +153,32 @@ h2{
 }
 #no:hover, #no:active{transform:translate3d(var(--x,0px), var(--y,0px), 0) scale(var(--shrink,1))}
 
+/* fim das falas: o fio desce até o "Não" e depois puxa ele pra cima, devagar */
+#no.snatched{
+  overflow:visible; pointer-events:none;
+  transition:transform 1s cubic-bezier(.55,0,.85,.35) .1s;
+}
+/* fio de teia: fibras torcidas (listras na diagonal) com contorno escuro pra aparecer em fundo claro */
+#no .thread{
+  position:absolute; left:50%; bottom:50%; width:5px; height:100vh; margin-left:-2.5px;
+  border-radius:3px;
+  background:repeating-linear-gradient(155deg, #FFFFFF 0 3px, #C9D1DA 3px 4.5px, #F4F4F4 4.5px 7px);
+  box-shadow:0 0 0 1px rgba(26,0,6,.35), 0 0 6px rgba(255,255,255,.7);
+  transform-origin:50% 0;
+  animation:thread-drop .8s cubic-bezier(.3,0,.6,1) both;
+}
+@keyframes thread-drop{from{transform:scaleY(0)}}
+/* a teia que gruda no botão quando o fio chega */
+#no .splat{
+  position:absolute; left:50%; top:50%; width:170%; aspect-ratio:1;
+  fill:none; stroke:#FFFFFF; stroke-width:2.2; stroke-linecap:round;
+  filter:drop-shadow(0 0 1px rgba(26,0,6,.8));
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  animation:splat .3s cubic-bezier(.2,1.6,.4,1) .75s both;
+}
+@keyframes splat{from{transform:translate(-50%,-50%) scale(0); opacity:0}}
+
 /* a fala muda a cada fuga — altura reservada pra página não pular */
 .nudge{
   margin:0; font-size:.95rem; font-weight:700; line-height:1.35;

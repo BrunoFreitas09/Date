@@ -288,7 +288,35 @@
     place();
   }
 
+  /* acabaram as falas: um fio de teia desce, gruda no "Não" e puxa ele pra fora da tela */
+  var snatched = false;
+  function snatch(){
+    snatched = true;
+    /* foge uma última vez pro pé da tela, pra teia ter um caminho longo pra descer */
+    var v = view();
+    box.y = v.top + v.h - box.h;
+    clamp(v);
+    place();
+    setTimeout(function(){
+      no.classList.add("snatched");
+      var t = no.appendChild(document.createElement("span"));
+      t.className = "thread";
+      /* o botão está encolhido (--shrink) e o fio encolhe junto: compensa pra ele nascer acima do topo da tela */
+      var s = parseFloat(no.style.getPropertyValue("--shrink")) || 1;
+      t.style.height = (box.y + box.h / 2 + 40) / s + "px";
+      /* a teia espalha em cima do botão quando o fio chega — mesmo desenho dos cantos */
+      no.insertAdjacentHTML("beforeend", '<svg class="splat" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#webpath"></use></svg>');
+    }, reduced ? 0 : 350);
+    setTimeout(function(){
+      box.y = -box.h - window.innerHeight;
+      place();
+    }, reduced ? 0 : 1300);
+    setTimeout(function(){ no.hidden = true; }, reduced ? 0 : 2400);
+  }
+
   function flee(px, py){
+    if(snatched) return;
+    if(dodges >= lines.length - 1){ snatch(); return; }
     detach();
     dodges++;
 
@@ -336,7 +364,7 @@
      parte visível ou ficou por cima de texto, muda ele de lugar */
   function refit(){
     sync();
-    if(!loose || current !== "ask") return;
+    if(!loose || snatched || current !== "ask") return;
     var v = view(), x = box.x, y = box.y;
     clamp(v);
     if(x !== box.x || y !== box.y || hits(box.x, box.y, obstacles(), 4) > 0){
@@ -399,7 +427,7 @@
     $(id).classList.add("on");
     current = name;
     document.body.setAttribute("data-screen", name);
-    no.hidden = name !== "ask";
+    no.hidden = snatched || name !== "ask";
     window.scrollTo(0, 0);
     if(name !== "intro") $("drips").classList.add("gone");
     /* a tela da pergunta estava escondida: mede os botões de novo, e de
@@ -590,14 +618,14 @@
       recap.appendChild(row);
     });
 
-    var msg = "Minha resposta é SIM 💛\n\n"
+    // sem emojis: o WhatsApp corrompe emojis vindos de link (vira �)
+    var msg = "Minha resposta é SIM\n\n"
             + "Semana: " + listar(w) + "\n"
             + "Dia: " + listar(d) + "\n"
             + "Período: " + listar(p)
             + (nota ? "\n\nRecado: " + nota : "")
-            + "\n\n— Mel 🍯";
+            + "\n\n— Mel";
 
-    // wa.me redireciona e corrompe emojis (vira �) em alguns aparelhos; o endpoint direto não
     $("send").href = "https://api.whatsapp.com/send?phone=" + WHATS + "&text=" + encodeURIComponent(msg);
 
     go("s-done", "done", "jar", null, function(){ burst(44); });
